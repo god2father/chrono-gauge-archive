@@ -1,0 +1,203 @@
+#chrono-motion {
+    --brass: #c5a977;
+    --paper: #ede7d8;
+    --quiet: #aaa597;
+    --edge: #ffffff23;
+    --glow: rgba(45, 180, 103, .15);
+    --rev: 0;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    min-height: 415px;
+    color: var(--paper);
+    background: #040507;
+    color-scheme: dark;
+    font: 13px/1.55 system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    box-sizing: border-box;
+  }
+  #chrono-motion *, #chrono-motion *::before { box-sizing: border-box; }
+  #chrono-motion [hidden] { display: none !important; }
+  #chrono-motion button, #chrono-motion input, #chrono-motion select { font: inherit; }
+  #chrono-motion button { color: inherit; background: transparent; border: 0; padding: 0; cursor: pointer; }
+  #chrono-motion :focus-visible { outline: 1px solid var(--brass); outline-offset: 4px; }
+  #chrono-motion button:hover { color: #fff9e9; }
+  #chrono-motion .chrono-halo { position: absolute; inset: 3%; background-color: var(--glow); mask-image: radial-gradient(ellipse 69% 59% at 50% 49%, black 3%, #000a 42%, transparent 78%); opacity: calc(.78 + var(--rev) * .8); transition: background-color 700ms ease, opacity 120ms ease; animation: chrono-breathe 8s ease-in-out infinite alternate; }
+  @keyframes chrono-breathe { from { transform: scale(.97); } to { transform: scale(1.04); } }
+  #chrono-motion .chrono-airflow { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
+  #chrono-motion .chrono-glass { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; }
+  #chrono-motion .chrono-glass img { display: block; width: 100%; height: 100%; object-fit: fill; opacity: .9; mask-image: linear-gradient(black 97%, #0007); }
+  #chrono-motion .chrono-chrome { z-index: 3; transition: opacity 440ms ease, transform 440ms ease; }
+  #chrono-motion.is-idle .chrono-chrome { opacity: .15; }
+  #chrono-motion.is-idle .chrono-hud { transform: translateY(-4px); }
+  #chrono-motion .chrono-top { position: absolute; inset: 0 0 auto; padding: clamp(14px, 2.7vw, 30px) clamp(16px, 3.7vw, 42px); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  #chrono-motion .chrono-brand { font: 24px/1 Georgia, 'Times New Roman', serif; letter-spacing: .15em; }
+  #chrono-motion nav { display: flex; align-items: center; gap: clamp(12px, 2.8vw, 34px); }
+  #chrono-motion nav button { white-space: nowrap; min-height: 30px; }
+  #chrono-motion .chrono-languages { display: flex; align-items: center; border-left: 1px solid var(--edge); padding-left: clamp(6px, 1.1vw, 13px); }
+  #chrono-motion .chrono-languages button { min-width: 25px; color: var(--quiet); font: 11px ui-monospace, monospace; }
+  #chrono-motion .chrono-languages button[aria-pressed=true] { color: #eacd92; text-shadow: 0 0 8px #c5a97777; }
+  #chrono-motion .chrono-top-info { position: absolute; z-index: 3; inset: clamp(17px, 3.1%, 34px) 0 auto; display: grid; justify-items: center; row-gap: clamp(8px, 1.25vh, 14px); pointer-events: none; }
+  #chrono-motion .chrono-plate-anchor { position: relative; width: min(68%, 653px); text-align: center; }
+  #chrono-motion .chrono-plate {
+    position: relative; isolation: isolate; display: inline-grid; align-content: center; width: min(100%, 570px); min-height: 108px;
+    padding: 23px clamp(29px, 3.2vw, 49px) 14px;
+  }
+  #chrono-motion .chrono-mirror-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; filter: drop-shadow(0 4px 8px #0008); }
+  #chrono-motion .chrono-plate-copy { position: relative; }
+  #chrono-motion .chrono-sizing { visibility: hidden; }
+  #chrono-motion .chrono-sizing .chrono-plate-anchor { display: grid; justify-items: center; }
+  #chrono-motion .chrono-sizing .chrono-plate { grid-area: 1 / 1; }
+  #chrono-motion .chrono-plate-detail { display: flex; justify-content: center; align-items: center; gap: 8px; color: #cfbc98; font: 10px/1.2 ui-monospace, monospace; letter-spacing: .14em; }
+  #chrono-motion [data-plate-years] { border-left: 1px solid #c49b584d; padding-left: 8px; }
+  #chrono-motion .chrono-vehicle-title { margin: 4px 0 0; color: #e3c991; font: 400 clamp(17px, 1.95vw, 27px)/1.15 Georgia, 'Songti SC', 'Noto Serif CJK SC', serif; letter-spacing: .052em; text-wrap: balance; }
+  #chrono-motion .chrono-vehicle-subtitle { margin: 3px 0 0; color: #dfc79e; font: 400 clamp(11px, 1.14vw, 15px)/1.28 Georgia, 'Songti SC', 'Noto Serif CJK SC', serif; letter-spacing: .043em; text-wrap: balance; text-shadow: 0 1px 1px #100b05; }
+  @supports (background-clip: text) {
+    #chrono-motion .chrono-vehicle-title { background: linear-gradient(180deg, #fff1cb 11%, #f0ce8d 48%, #b58649 98%); background-clip: text; color: transparent; filter: drop-shadow(0 1px .4px #120b05); }
+  }
+  #chrono-motion .chrono-hud { position: relative; width: min(78%, 620px); text-align: center; pointer-events: auto; }
+  #chrono-motion .chrono-hud::before { content: ''; position: absolute; z-index: -1; inset: 0 7% -5px; background: linear-gradient(170deg, #e3f2da17, #5dbab20b 47%, transparent 89%); clip-path: polygon(7% 0, 93% 0, 100% 100%, 0 100%); mask-image: radial-gradient(ellipse 55% 78%, black 27%, transparent 86%); pointer-events: none; }
+  #chrono-motion .chrono-hud-label { display: flex; align-items: center; justify-content: center; gap: 12px; color: #d4bd8a; font-size: 10px; letter-spacing: .32em; text-transform: uppercase; }
+  #chrono-motion .chrono-hud-label::before, #chrono-motion .chrono-hud-label::after { content: ''; width: 38px; height: 1px; background: linear-gradient(90deg, transparent, #d0c6a078); }
+  #chrono-motion .chrono-hud-label::after { transform: scaleX(-1); }
+  #chrono-motion .chrono-hud-row { display: grid; grid-template-columns: 30px minmax(0, 1fr) 30px; align-items: center; gap: 4px; }
+  #chrono-motion .chrono-hud-viewport { position: relative; min-height: 45px; overflow: hidden; display: grid; place-items: center; mask-image: linear-gradient(transparent, black 11%, black 89%, transparent); }
+  #chrono-motion .chrono-hud-viewport p { grid-area: 1 / 1; margin: 0; max-width: 100%; padding: 6px 0; color: #e1eddd; font: 400 clamp(13px, 1.32vw, 17px)/1.45 Georgia, 'Songti SC', 'Noto Serif CJK SC', serif; letter-spacing: .05em; text-wrap: balance; overflow-wrap: anywhere; text-shadow: 0 0 16px #a4dca359, 0 1px #0009; }
+  #chrono-motion .chrono-hud-pin, #chrono-motion .chrono-hud-next { height: 36px; color: var(--quiet); }
+  #chrono-motion .chrono-hud-pin[aria-pressed=true] { color: var(--brass); }
+  #chrono-motion .chrono-hud-next { font-size: 23px; }
+  #chrono-motion .chrono-stage { position: absolute; inset: var(--stage-start, 168px) 0 var(--stage-end, 75px); display: grid; place-items: center; container-type: size; transition: opacity 260ms ease; }
+  #chrono-motion canvas[data-gauge] { display: block; width: min(var(--gauge-width, 94%), calc(100cqh * 16 / 9)); height: auto; aspect-ratio: 16 / 9; touch-action: pan-y; user-select: none; cursor: grab; mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%), linear-gradient(transparent 4%, black 20%, black 82%, transparent 94%); mask-composite: intersect; }
+  #chrono-motion.is-dragging canvas[data-gauge] { cursor: grabbing; }
+  #chrono-motion.is-singer:not(.is-wide) canvas[data-gauge] {
+    mask-image:
+      radial-gradient(ellipse 18% 32% at 50% 48.64%, black 94%, transparent 100%),
+      radial-gradient(ellipse 12.7% 22.55% at 23.54% 52.35%, black 94%, transparent 100%),
+      radial-gradient(ellipse 12.7% 22.55% at 76.46% 52.35%, black 94%, transparent 100%),
+      radial-gradient(ellipse 7% 12.44% at 8.82% 62.72%, black 91%, transparent 100%),
+      radial-gradient(ellipse 7% 12.44% at 91.18% 62.72%, black 91%, transparent 100%);
+    mask-composite: add;
+  }
+  #chrono-motion.is-wide canvas[data-gauge] { width: min(var(--gauge-width, 94%), calc(100cqh * 8 / 3)); aspect-ratio: 8 / 3; }
+  #chrono-motion .chrono-arrow { position: absolute; top: var(--stage-center, 52%); width: 38px; height: 44px; transform: translateY(-50%); font: 34px/1 Georgia, serif; color: var(--brass); }
+  #chrono-motion .chrono-prev { left: 1%; }
+  #chrono-motion .chrono-next { right: 1%; }
+  #chrono-motion .chrono-bottom { position: absolute; bottom: 5%; left: 50%; width: max-content; max-width: 96%; transform: translateX(-50%); text-align: center; }
+  #chrono-motion .chrono-controls { display: flex; justify-content: center; align-items: stretch; gap: 10px; }
+  #chrono-motion .chrono-readout { margin: 0 0 10px; color: var(--quiet); font: 11px/1.5 ui-monospace, monospace; font-variant-numeric: tabular-nums; letter-spacing: .12em; }
+  #chrono-motion .chrono-dock { display: flex; gap: 5px; align-items: center; justify-content: center; padding: 6px 9px; border: 1px solid var(--edge); border-radius: 999px; background: #111514ad; backdrop-filter: blur(16px); }
+  #chrono-motion .chrono-dock button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 9px; min-width: 34px; min-height: 34px; white-space: nowrap; border-radius: 999px; }
+  #chrono-motion .chrono-dock button:hover, #chrono-motion .chrono-dock button[aria-pressed=true] { background: #ffffff0d; }
+  #chrono-motion .chrono-dock button.chrono-pedal { padding: 0 18px; background: #c5a97725; color: #f0d5a3; touch-action: none; user-select: none; }
+  #chrono-motion .chrono-dock button.chrono-pedal[aria-pressed=true] { background: #c5a97759; }
+  #chrono-motion button.chrono-garage { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 45px; padding: 5px 14px 5px 8px; color: #ead5a9; border: 1px solid #9b784ba3; border-radius: 12px; background: linear-gradient(176deg, #272118, #15130f 63%); box-shadow: inset 0 1px #e7c07d27, inset 0 -2px #000a, 0 3px 7px #0005; white-space: nowrap; transition: transform 150ms ease, background-color 160ms ease, border-color 160ms ease; }
+  #chrono-motion .chrono-garage-icon { display: grid; place-items: center; width: 27px; height: 27px; border: 1px solid #b493586c; border-radius: 50%; color: #d4b577; background: #0d0e0c; }
+  #chrono-motion button.chrono-garage:hover, #chrono-motion button.chrono-garage[aria-expanded=true] { color: #fff0c9; border-color: #d8b77b; }
+  #chrono-motion button.chrono-garage:active { transform: translateY(2px); }
+  #chrono-motion [data-sound][aria-pressed=false] .chrono-audible, #chrono-motion [data-sound][aria-pressed=true] .chrono-muted { display: none; }
+  #chrono-motion svg { width: 15px; height: 15px; vertical-align: middle; }
+  #chrono-motion .chrono-panel { position: absolute; z-index: 5; padding: 15px 18px; border: 1px solid var(--edge); background: #111414; overflow: auto; }
+  #chrono-motion .chrono-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  #chrono-motion .chrono-panel-head button { width: 36px; height: 36px; color: var(--quiet); font-size: 22px; }
+  #chrono-motion h2, #chrono-motion h3 { margin: 0; font-weight: 500; }
+  #chrono-motion h2 { font-size: 16px; }
+  #chrono-motion h2 small, #chrono-motion .chrono-dossier-meta { margin-left: 6px; color: var(--quiet); font-size: 11px; }
+  #chrono-motion .chrono-collection-backdrop { position: absolute; z-index: 4; inset: 0; opacity: 0; visibility: hidden; pointer-events: none; background: linear-gradient(180deg, #05070723, #05070761 82%); backdrop-filter: blur(2px); transition: opacity 420ms cubic-bezier(.24,.61,.36,1), visibility 0s linear 420ms; }
+  #chrono-motion:is([data-overlay=collection], [data-overlay=compare], [data-overlay=about]) .chrono-collection-backdrop { visibility: visible; opacity: 1; pointer-events: auto; transition-delay: 0s; }
+  #chrono-motion .chrono-collection { inset: auto 0 0; height: min(52%, 475px); display: flex; flex-direction: column; padding: clamp(16px, 3vw, 36px) clamp(16px, 3vw, 40px) 14px; overflow: hidden; border: 0; border-top: 1px solid #bc9b61; border-radius: 22px 22px 0 0; background: linear-gradient(165deg, #191b1a, #0e1010 54%); box-shadow: 0 -18px 70px #000a, inset 0 1px #ffdea916; }
+  #chrono-motion[data-overlay=collection] .chrono-stage { opacity: .79; }
+  #chrono-motion[data-overlay=collection] .chrono-hud { opacity: .38; }
+  #chrono-motion[data-overlay=collection] .chrono-arrow, #chrono-motion[data-overlay=collection] .chrono-bottom { opacity: 0; pointer-events: none; }
+  #chrono-motion .chrono-collection-head { display: grid; grid-template-columns: 1fr minmax(150px, 320px) auto; gap: clamp(9px, 2.6vw, 28px); padding-bottom: clamp(10px, 2vw, 22px); }
+  #chrono-motion .chrono-collection-head h2 { font: 400 clamp(22px, 3vw, 37px)/1.1 Georgia, 'Songti SC', serif; white-space: nowrap; }
+  #chrono-motion .chrono-collection-head h2 small { border-left: 1px solid var(--edge); margin-left: 9px; padding-left: 10px; font: 11px/1.4 ui-monospace, monospace; }
+  #chrono-motion .chrono-search { display: flex; align-items: center; gap: 9px; min-width: 0; padding: 0 9px; border: 1px solid var(--edge); border-radius: 4px; background: #141616; }
+  #chrono-motion .chrono-search > svg { flex: none; color: var(--quiet); }
+  #chrono-motion .chrono-search input[data-search] { width: 100%; background: transparent; border: 0; padding: 8px 1px; }
+  #chrono-motion .chrono-filters { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-block: 1px solid var(--edge); margin: 0 0 clamp(12px, 2vw, 25px); }
+  #chrono-motion .chrono-halls { display: flex; gap: clamp(8px, 2vw, 27px); min-width: 0; overflow: auto hidden; scrollbar-width: none; }
+  #chrono-motion .chrono-halls button { padding: 10px 2px; border-bottom: 2px solid transparent; color: var(--quiet); white-space: nowrap; font-family: ui-monospace, monospace; }
+  #chrono-motion .chrono-halls button[aria-pressed=true] { border-color: var(--brass); color: #eed39e; }
+  #chrono-motion input:not([type=range], [type=checkbox]), #chrono-motion select { color: var(--paper); border: 1px solid var(--edge); border-radius: 5px; padding: 4px 6px; background: #0a0d0d; min-width: 0; max-width: 100%; }
+  #chrono-motion input { accent-color: var(--brass); }
+  #chrono-motion .chrono-tiles { --film-gap: clamp(9px, 1.3vw, 16px); display: grid; flex: 1; min-height: 0; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-auto-rows: max-content; align-items: start; align-content: start; gap: var(--film-gap); overflow: hidden auto; padding: 2px 6px 12px 1px; overscroll-behavior-y: contain; touch-action: pan-y; scrollbar-width: thin; scrollbar-gutter: stable; scrollbar-color: #9a7e4e82 transparent; }
+  #chrono-motion .chrono-tiles button { min-width: 0; overflow: hidden; display: grid; grid-template-rows: auto auto; text-align: left; border: 1px solid #e3d4b638; border-radius: 7px; background: #080a0a; transition: border-color 160ms, background-color 160ms; }
+  #chrono-motion .chrono-tiles button:hover, #chrono-motion .chrono-tiles button[aria-current=true] { border-color: var(--brass); background: #1b1710; }
+  #chrono-motion .chrono-tiles canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  #chrono-motion .chrono-tile-label { display: flex; align-items: center; gap: 8px; padding: clamp(7px, 1vw, 12px); border-top: 1px solid var(--edge); min-width: 0; font: 400 clamp(12px, 1.35vw, 18px)/1.2 Georgia, serif; }
+  #chrono-motion .chrono-tile-label span:last-child { overflow-wrap: anywhere; }
+  #chrono-motion .chrono-tile-number { padding-right: 8px; border-right: 1px solid var(--edge); color: var(--brass); font: 10px/1.2 ui-monospace, monospace; }
+  #chrono-motion .chrono-dossier { inset: 0 0 0 auto; width: min(410px, 94%); }
+  #chrono-motion .chrono-dossier h3 { margin: 16px 0 0; }
+  #chrono-motion .chrono-dossier-meta { margin: 4px 0 16px; }
+  #chrono-motion .chrono-settings { right: 16%; bottom: 16%; width: min(296px, 88%); border-radius: 12px; max-height: 74%; }
+  #chrono-motion .chrono-settings label { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 6px 0; }
+  #chrono-motion .chrono-settings-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 10px; border-top: 1px solid var(--edge); }
+  #chrono-motion .chrono-settings-actions button { padding: 5px 8px; border: 1px solid var(--edge); border-radius: 4px; }
+  #chrono-motion .chrono-expanded { inset: 8%; padding: 0; border-radius: 14px; overflow-y: auto; background: var(--color-void, #090a0d); overscroll-behavior: contain; }
+  #chrono-motion .chrono-expanded-top { position: sticky; top: 0; z-index: 8; display: flex; justify-content: flex-end; height: 0; }
+  #chrono-motion .chrono-expanded-top button { display: grid; place-items: center; width: 44px; height: 44px; margin: 10px; border: 1px solid var(--edge); border-radius: 999px; background: #151919; color: var(--paper); font-size: 26px; }
+  #chrono-motion button.chrono-spot { position: absolute; z-index: 2; display: grid; place-items: center; width: 26px; height: 26px; transform: translate(-50%, -50%); }
+  #chrono-motion .chrono-spot::before { content: '+'; width: 17px; height: 17px; border: 1px solid #d6b77d; border-radius: 50%; color: #f2d79f; background: #242018e8; box-shadow: 0 0 0 3px #c5a97721; font: 14px/15px ui-monospace, monospace; }
+  #chrono-motion .chrono-spot[aria-expanded=true]::before, #chrono-motion .chrono-spot:hover::before { background: #e1bd78; color: #1b150c; }
+  #chrono-motion.is-switching .chrono-spot { opacity: 0; pointer-events: none; }
+  #chrono-motion .chrono-spot-note { position: absolute; z-index: 5; width: min(280px, calc(100% - 24px)); padding: 10px 12px; color: #ded9ce; background: #171712f5; border: 1px solid #b4955b91; border-radius: 7px; box-shadow: 0 6px 24px #0009; pointer-events: none; }
+  #chrono-motion .chrono-spot-note::before { content: ''; position: absolute; left: var(--spot-anchor); width: 9px; height: 9px; transform: translateX(-50%) rotate(45deg); background: #171712; border: solid #b4955b91; border-width: 0 1px 1px 0; }
+  #chrono-motion .chrono-spot-note[data-placement=above]::before { bottom: -5px; }
+  #chrono-motion .chrono-spot-note[data-placement=below]::before { top: -5px; transform: translateX(-50%) rotate(225deg); }
+  #chrono-motion .chrono-spot-note strong { display: block; margin-bottom: 3px; color: #e8c889; font-weight: 500; }
+  @media (max-width: 920px) { #chrono-motion .chrono-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 620px) {
+    #chrono-motion { aspect-ratio: 390 / 790; min-height: 470px; max-height: 780px; }
+    #chrono-motion .chrono-top { align-items: flex-start; }
+    #chrono-motion .chrono-brand { font-size: 22px; }
+    #chrono-motion nav { gap: 10px; }
+    #chrono-motion nav button { min-height: 32px; }
+    #chrono-motion .chrono-top-info { top: max(48px, 6.8%); row-gap: 8px; }
+    #chrono-motion .chrono-plate-anchor { width: 91%; }
+    #chrono-motion .chrono-plate { min-height: 90px; padding: 21px 24px 12px; }
+    #chrono-motion .chrono-vehicle-title { font-size: clamp(16px, 4.5vw, 23px); letter-spacing: .035em; }
+    #chrono-motion .chrono-vehicle-subtitle { font-size: clamp(11px, 3.2vw, 14px); }
+    #chrono-motion .chrono-hud { width: 92%; }
+    #chrono-motion .chrono-hud-row { grid-template-columns: 39px minmax(0, 1fr) 39px; gap: 0; }
+    #chrono-motion .chrono-hud-viewport { min-height: 59px; }
+    #chrono-motion .chrono-hud-viewport p { letter-spacing: .03em; }
+    #chrono-motion { --gauge-width: 100%; }
+    #chrono-motion .chrono-arrow { top: min(calc(var(--stage-center, 52%) + 22vw), calc(100% - var(--stage-end, 75px) - 25px)); }
+    #chrono-motion .chrono-prev { left: 5%; }
+    #chrono-motion .chrono-next { right: 5%; }
+    #chrono-motion .chrono-expanded { inset: 4%; }
+    #chrono-motion .chrono-dock-label { display: none; }
+    #chrono-motion .chrono-dock { gap: 2px; }
+    #chrono-motion .chrono-dock button { min-width: 34px; min-height: 40px; padding: 0 7px; }
+    #chrono-motion .chrono-dock button.chrono-pedal { padding: 0 12px; }
+    #chrono-motion .chrono-controls { gap: 5px; }
+    #chrono-motion button.chrono-garage { gap: 4px; padding: 3px 7px 3px 5px; font-size: 12px; }
+    #chrono-motion .chrono-garage-icon { width: 22px; height: 22px; }
+    #chrono-motion .chrono-bottom { bottom: 7%; }
+    #chrono-motion .chrono-settings { right: 6%; bottom: 15%; }
+    #chrono-motion .chrono-collection { height: min(56%, 440px); padding: 14px 13px; }
+    #chrono-motion .chrono-collection-head { grid-template-columns: auto minmax(80px, 1fr) auto; }
+    #chrono-motion .chrono-collection-head h2 small { margin-left: 3px; padding-left: 5px; }
+    #chrono-motion .chrono-filters { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; padding-bottom: 6px; }
+    #chrono-motion .chrono-halls { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; overflow: visible; }
+    #chrono-motion .chrono-halls button { padding: 8px 0; font-size: clamp(9px, 2.7vw, 12px); }
+    #chrono-motion .chrono-filters select { justify-self: end; font-size: 11px; }
+    #chrono-motion .chrono-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #chrono-motion button.chrono-spot { width: 34px; height: 34px; }
+  }
+  @media (max-width: 370px) {
+    #chrono-motion .chrono-dock { padding-inline: 5px; gap: 1px; }
+    #chrono-motion .chrono-dock button { padding-inline: 5px; min-width: 29px; }
+    #chrono-motion .chrono-dock button.chrono-pedal { padding-inline: 9px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #chrono-motion * { transition-duration: .001s !important; }
+    #chrono-motion .chrono-halo { animation: none; }
+    #chrono-motion .chrono-airflow { display: none; }
+    #chrono-motion .chrono-collection-backdrop { transition-delay: 0s; }
+  }
+
+body:has(#chrono-motion) { margin: 0; overflow: hidden; }
+#chrono-motion { height: 100dvh; min-height: 0; max-height: none; aspect-ratio: auto; }

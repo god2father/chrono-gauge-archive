@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>CHRONO — The Automotive Gauge Archive · 汽车仪表盘设计博物馆</title>
+    <meta
+      name="description"
+      content="A living interactive archive of automotive horology, ergonomics, and cockpit theater. 19 iconic instrument clusters, 1960–2024 — 一座会呼吸的汽车仪表盘设计博物馆。"
+    />
+    <meta name="author" content="CHRONO Gauge Archive" />
+    <meta name="theme-color" content="#07080B" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <!-- Open Graph / social preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CHRONO — The Automotive Gauge Archive" />
+    <meta
+      property="og:title"
+      content="CHRONO — The Automotive Gauge Archive · 汽车仪表盘设计博物馆"
+    />
+    <meta
+      property="og:description"
+      content="Ignite, rev and inspect 19 landmark instrument clusters — from hand-polished nickel bezels to 1984 vacuum-fluorescent phosphor. 点火、踩油门、日夜切换，亲手拨动 19 座里程碑仪表盘。"
+    />
+    <meta property="og:image" content="./og-cover.png" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CHRONO — The Automotive Gauge Archive" />
+    <meta
+      name="twitter:description"
+      content="A living interactive archive of automotive horology, ergonomics, and cockpit theater."
+    />
+    <meta name="twitter:image" content="./og-cover.png" />
+
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-void text-ink antialiased">
+    <div id="root"></div>
+    <noscript>
+      <p style="padding: 48px; font-family: serif; color: #f3f1ec">
+        CHRONO requires JavaScript to run its interactive gauge exhibits.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

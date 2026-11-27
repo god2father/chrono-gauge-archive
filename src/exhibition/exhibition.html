@@ -1,0 +1,98 @@
+<section id="chrono-motion" aria-label="CHRONO 暗室展厅" data-label="CHRONO 暗室展厅" lang="zh-CN">
+  <div class="chrono-halo" aria-hidden="true"></div>
+  <canvas class="chrono-airflow" data-airflow aria-hidden="true"></canvas>
+  <picture class="chrono-glass" aria-hidden="true">
+    <source media="(max-width: 620px)" data-windscreen-mobile srcset="">
+    <img data-windscreen-desktop src="" alt="" decoding="async">
+  </picture>
+  <header class="chrono-top chrono-chrome">
+    <span class="chrono-brand">CHRONO</span>
+    <nav aria-label="展厅" data-label="展厅">
+      <button type="button" data-open="dossier" data-copy="档案">档案</button>
+      <button type="button" data-open="settings" data-copy="更多">更多</button>
+      <div class="chrono-languages" role="group" aria-label="语言" data-label="语言">
+        <button type="button" data-locale="zh" lang="zh-CN" aria-label="中文" aria-pressed="true">中</button>
+        <button type="button" data-locale="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+      </div>
+    </nav>
+  </header>
+  <div class="chrono-top-info">
+    <div class="chrono-plate-anchor">
+      <div class="chrono-plate" data-plate>
+        <img class="chrono-mirror-image" data-mirror-image src="" alt="" aria-hidden="true" decoding="async">
+        <div class="chrono-plate-copy chrono-chrome" data-plate-copy>
+          <div class="chrono-plate-detail"><span data-exhibit></span><span data-plate-years></span></div>
+          <h1 class="chrono-vehicle-title" data-vehicle lang="zh-CN" aria-live="polite"></h1>
+          <p class="chrono-vehicle-subtitle" data-vehicle-secondary lang="en"></p>
+        </div>
+      </div>
+    </div>
+    <section class="chrono-hud chrono-chrome" aria-label="策展手记" data-label="策展手记">
+      <div class="chrono-hud-label" data-copy="策展手记">策展手记</div>
+      <div class="chrono-hud-row">
+        <button type="button" class="chrono-hud-pin" aria-pressed="false" aria-label="固定策展 HUD" data-hud-pin><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pin" aria-hidden="true"><path d="M12 17v5"></path><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"></path></svg></button>
+        <div class="chrono-hud-viewport"><p data-hud-line></p></div>
+        <button type="button" class="chrono-hud-next" aria-label="下一条策展手记" data-label="下一条策展手记" data-hud-next>›</button>
+      </div>
+    </section>
+  </div>
+  <div class="chrono-stage">
+    <canvas data-gauge aria-label="实时汽车仪表盘" data-label="实时汽车仪表盘"></canvas>
+  </div>
+  <button class="chrono-arrow chrono-chrome chrono-prev" type="button" data-step="-1" aria-label="上一座展品" data-label="上一座展品">‹</button>
+  <button class="chrono-arrow chrono-chrome chrono-next" type="button" data-step="1" aria-label="下一座展品" data-label="下一座展品">›</button>
+  <footer class="chrono-bottom chrono-chrome">
+    <p class="chrono-readout" data-readout aria-label="车速、转速和档位" data-label="车速、转速和档位"></p>
+    <div class="chrono-controls">
+      <div class="chrono-dock" role="group" aria-label="试驾控制" data-label="试驾控制">
+      <button type="button" data-ignite aria-label="点火" data-label="点火"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-power" aria-hidden="true"><path d="M12 2v10"></path><path d="M18.4 6.6a9 9 0 1 1-12.77.04"></path></svg><span class="chrono-dock-label" data-copy="点火">点火</span></button>
+      <button type="button" data-rev class="chrono-pedal" aria-pressed="false" data-copy="长按油门">长按油门</button>
+      <button type="button" data-night aria-label="夜间模式" aria-pressed="true"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg><span class="chrono-dock-label" data-mode>夜间</span></button>
+      <button type="button" data-special aria-pressed="false" hidden><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-move-horizontal" aria-hidden="true"><path d="m18 8 4 4-4 4"></path><path d="M2 12h20"></path><path d="m6 8-4 4 4 4"></path></svg><span class="chrono-dock-label" data-copy="机关">机关</span></button>
+      <button type="button" data-sound aria-label="开启声浪" aria-pressed="false"><span class="chrono-muted"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-volume-x" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"></path><line x1="22" x2="16" y1="9" y2="15"></line><line x1="16" x2="22" y1="9" y2="15"></line></svg></span><span class="chrono-audible"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-volume2" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"></path><path d="M16 9a5 5 0 0 1 0 6"></path><path d="M19.364 18.364a9 9 0 0 0 0-12.728"></path></svg></span></button>
+      <button type="button" data-open="settings" aria-label="视图与微调" data-label="视图与微调"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sliders-horizontal" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"></line><line x1="10" x2="3" y1="4" y2="4"></line><line x1="21" x2="12" y1="12" y2="12"></line><line x1="8" x2="3" y1="12" y2="12"></line><line x1="21" x2="16" y1="20" y2="20"></line><line x1="12" x2="3" y1="20" y2="20"></line><line x1="14" x2="14" y1="2" y2="6"></line><line x1="8" x2="8" y1="10" y2="14"></line><line x1="16" x2="16" y1="18" y2="22"></line></svg></button>
+      </div>
+      <button type="button" class="chrono-garage" data-open="collection" aria-controls="chrono-collection" aria-expanded="false">
+        <span class="chrono-garage-icon"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-gauge" aria-hidden="true"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg></span><span data-copy="馆藏">馆藏</span>
+      </button>
+    </div>
+  </footer>
+  <div class="chrono-collection-backdrop" data-collection-backdrop aria-hidden="true"></div>
+  <section id="chrono-collection" role="dialog" aria-label="馆藏" data-label="馆藏" class="chrono-panel chrono-collection" data-panel="collection" hidden>
+    <div class="chrono-panel-head chrono-collection-head">
+      <h2><span data-copy="馆藏">馆藏</span> <small data-collection-count></small></h2>
+      <label class="chrono-search"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><input data-search type="search" aria-label="搜索展品" data-label="搜索展品" placeholder="搜索展品、车型"></label>
+      <button type="button" data-close aria-label="关闭馆藏" data-label="关闭馆藏">×</button>
+    </div>
+    <div class="chrono-filters">
+      <div class="chrono-halls" role="group" aria-label="按展厅筛选" data-label="按展厅筛选" data-halls></div>
+      <select data-decade aria-label="按年代筛选" data-label="按年代筛选"><option value="" data-copy="全部年代">全部年代</option></select>
+    </div>
+    <div class="chrono-tiles" aria-label="表盘藏品" data-label="表盘藏品" data-tiles></div>
+  </section>
+  <section role="dialog" aria-label="策展档案" data-label="策展档案" class="chrono-panel chrono-dossier" data-panel="dossier" hidden>
+    <div class="chrono-panel-head"><h2 data-copy="策展档案">策展档案</h2><button type="button" data-close aria-label="关闭档案" data-label="关闭档案">×</button></div>
+    <h3 data-dossier-name></h3><p class="chrono-dossier-meta" data-dossier-meta></p><p data-essay></p>
+  </section>
+  <section role="dialog" aria-label="视图与微调" data-label="视图与微调" class="chrono-panel chrono-settings" data-panel="settings" hidden>
+    <div class="chrono-panel-head"><h2 data-copy="视图与微调">视图与微调</h2><button type="button" data-close aria-label="关闭设置" data-label="关闭设置">×</button></div>
+    <label><span data-copy="画幅">画幅</span><select data-aspect><option value="gallery">16:9</option><option value="cockpit-wide">1920×720</option></select></label>
+    <label><span data-copy="车速">车速</span><input data-speed type="range" min="0" value="0"></label>
+    <label><span data-copy="转速">转速</span><input data-rpm type="range" min="0" value="0"></label>
+    <label><span data-copy="工艺热点">工艺热点</span><input data-hotspots type="checkbox"></label>
+    <label><span data-copy="宽屏中控">宽屏中控</span><select data-center-mode><option value="map" data-copy="地图">地图</option><option value="music" data-copy="音乐">音乐</option><option value="clean" data-copy="纯净">纯净</option></select></label>
+    <div class="chrono-settings-actions">
+      <button type="button" data-fullscreen data-copy="全屏">全屏</button>
+      <button type="button" data-open="compare" data-copy="双盘对比">双盘对比</button>
+      <button type="button" data-open="about" data-copy="关于本馆">关于本馆</button>
+    </div>
+  </section>
+  <section role="dialog" aria-label="双盘对比" data-label="双盘对比" class="chrono-panel chrono-expanded" data-panel="compare" hidden>
+    <div class="chrono-expanded-top"><button type="button" data-close aria-label="关闭对比" data-label="关闭对比">×</button></div>
+    <div data-panel-content="compare"></div>
+  </section>
+  <section role="dialog" aria-label="关于本馆" data-label="关于本馆" class="chrono-panel chrono-expanded" data-panel="about" hidden>
+    <div class="chrono-expanded-top"><button type="button" data-close aria-label="关闭关于" data-label="关闭关于">×</button></div>
+    <div data-panel-content="about"></div>
+  </section>
+</section>
