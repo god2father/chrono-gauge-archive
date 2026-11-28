@@ -66,7 +66,7 @@ export function mountExhibition(root: HTMLElement, hooks: ExhibitionHooks) {
     策展手记: 'Curator’s Notes', 下一条策展手记: 'Next curator’s note', 固定策展手记: 'Keep curator’s notes visible',
     取消固定策展手记: 'Unpin curator’s notes', 实时汽车仪表盘: 'Live automotive instrument panel',
     上一座展品: 'Previous exhibit', 下一座展品: 'Next exhibit', '车速、转速和档位': 'Speed, engine RPM and gear',
-    试驾控制: 'Driving controls', 点火: 'Ignition', 长按油门: 'Hold to rev', 日间: 'Day', 夜间: 'Night',
+    试驾控制: 'Driving controls', 点火: 'Ignition', 长按油门: 'Hold to rev', 油门: 'Throttle', 日间: 'Day', 夜间: 'Night',
     日间模式: 'Day mode', 夜间模式: 'Night mode', 机关: 'Feature', 展品机关: 'Exhibit feature',
     开启声浪: 'Enable engine sound', 关闭声浪: 'Mute engine sound', 视图与微调: 'View & tuning',
     馆藏: 'Archive', 搜索展品: 'Search exhibits', '搜索展品、车型': 'Search exhibits or cars', 关闭馆藏: 'Close archive',
@@ -371,7 +371,7 @@ export function mountExhibition(root: HTMLElement, hooks: ExhibitionHooks) {
     root.querySelectorAll<HTMLButtonElement>('[data-locale]').forEach(button => {
       button.setAttribute('aria-pressed', String(button.dataset.locale === locale));
     });
-    search.placeholder = copy('搜索展品、车型');
+    search.placeholder = copy('搜索展品');
     for (const option of decadePicker.options) {
       if (option.value) option.textContent = locale === 'zh' ? `${option.value.slice(0, -1)} 年代` : option.value;
     }

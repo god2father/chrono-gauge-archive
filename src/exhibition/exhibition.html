@@ -39,21 +39,27 @@
   <div class="chrono-stage">
     <canvas data-gauge aria-label="实时汽车仪表盘" data-label="实时汽车仪表盘"></canvas>
   </div>
-  <button class="chrono-arrow chrono-chrome chrono-prev" type="button" data-step="-1" aria-label="上一座展品" data-label="上一座展品">‹</button>
-  <button class="chrono-arrow chrono-chrome chrono-next" type="button" data-step="1" aria-label="下一座展品" data-label="下一座展品">›</button>
+  <button class="chrono-stalk chrono-chrome chrono-prev" type="button" data-step="-1" aria-label="上一座展品" data-label="上一座展品">
+    <span class="chrono-stalk-mount" aria-hidden="true"></span>
+    <span class="chrono-stalk-arm" aria-hidden="true"><span class="chrono-stalk-grip"></span></span>
+  </button>
+  <button class="chrono-stalk chrono-chrome chrono-next" type="button" data-step="1" aria-label="下一座展品" data-label="下一座展品">
+    <span class="chrono-stalk-mount" aria-hidden="true"></span>
+    <span class="chrono-stalk-arm" aria-hidden="true"><span class="chrono-stalk-grip"></span></span>
+  </button>
   <footer class="chrono-bottom chrono-chrome">
     <p class="chrono-readout" data-readout aria-label="车速、转速和档位" data-label="车速、转速和档位"></p>
     <div class="chrono-controls">
       <div class="chrono-dock" role="group" aria-label="试驾控制" data-label="试驾控制">
       <button type="button" data-ignite aria-label="点火" data-label="点火"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-power" aria-hidden="true"><path d="M12 2v10"></path><path d="M18.4 6.6a9 9 0 1 1-12.77.04"></path></svg><span class="chrono-dock-label" data-copy="点火">点火</span></button>
-      <button type="button" data-rev class="chrono-pedal" aria-pressed="false" data-copy="长按油门">长按油门</button>
+      <button type="button" data-rev class="chrono-pedal" aria-pressed="false"><span class="chrono-pedal-full" data-copy="长按油门">长按油门</span><span class="chrono-pedal-compact" data-copy="油门">油门</span></button>
       <button type="button" data-night aria-label="夜间模式" aria-pressed="true"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg><span class="chrono-dock-label" data-mode>夜间</span></button>
       <button type="button" data-special aria-pressed="false" hidden><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-move-horizontal" aria-hidden="true"><path d="m18 8 4 4-4 4"></path><path d="M2 12h20"></path><path d="m6 8-4 4 4 4"></path></svg><span class="chrono-dock-label" data-copy="机关">机关</span></button>
       <button type="button" data-sound aria-label="开启声浪" aria-pressed="false"><span class="chrono-muted"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-volume-x" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"></path><line x1="22" x2="16" y1="9" y2="15"></line><line x1="16" x2="22" y1="9" y2="15"></line></svg></span><span class="chrono-audible"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-volume2" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"></path><path d="M16 9a5 5 0 0 1 0 6"></path><path d="M19.364 18.364a9 9 0 0 0 0-12.728"></path></svg></span></button>
       <button type="button" data-open="settings" aria-label="视图与微调" data-label="视图与微调"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sliders-horizontal" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"></line><line x1="10" x2="3" y1="4" y2="4"></line><line x1="21" x2="12" y1="12" y2="12"></line><line x1="8" x2="3" y1="12" y2="12"></line><line x1="21" x2="16" y1="20" y2="20"></line><line x1="12" x2="3" y1="20" y2="20"></line><line x1="14" x2="14" y1="2" y2="6"></line><line x1="8" x2="8" y1="10" y2="14"></line><line x1="16" x2="16" y1="18" y2="22"></line></svg></button>
       </div>
-      <button type="button" class="chrono-garage" data-open="collection" aria-controls="chrono-collection" aria-expanded="false">
-        <span class="chrono-garage-icon"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-gauge" aria-hidden="true"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg></span><span data-copy="馆藏">馆藏</span>
+      <button type="button" class="chrono-garage" data-open="collection" aria-controls="chrono-collection" aria-expanded="false" aria-label="馆藏" data-label="馆藏">
+        <span class="chrono-garage-icon"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-gauge" aria-hidden="true"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg></span><span class="chrono-garage-label" data-copy="馆藏">馆藏</span>
       </button>
     </div>
   </footer>
@@ -61,7 +67,7 @@
   <section id="chrono-collection" role="dialog" aria-label="馆藏" data-label="馆藏" class="chrono-panel chrono-collection" data-panel="collection" hidden>
     <div class="chrono-panel-head chrono-collection-head">
       <h2><span data-copy="馆藏">馆藏</span> <small data-collection-count></small></h2>
-      <label class="chrono-search"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><input data-search type="search" aria-label="搜索展品" data-label="搜索展品" placeholder="搜索展品、车型"></label>
+      <label class="chrono-search"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><input data-search type="search" aria-label="搜索展品、车型" data-label="搜索展品、车型" placeholder="搜索展品"></label>
       <button type="button" data-close aria-label="关闭馆藏" data-label="关闭馆藏">×</button>
     </div>
     <div class="chrono-filters">
